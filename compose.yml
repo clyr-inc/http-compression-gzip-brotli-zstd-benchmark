@@ -1,0 +1,13 @@
+services:
+  bench:
+    image: node:22-slim
+    working_dir: /work
+    volumes:
+      - .:/work:rw
+    command: ["node", "bench.mjs"]
+    networks:
+      - bench_net
+
+networks:
+  bench_net:
+    internal: true
